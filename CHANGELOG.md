@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.1.4 — 2026-12-19
+- Supplementary tables are now named by content, not by number, in the README
+  and in the docstrings and printed headings of `catatonia_figure2.py`. The
+  numbering differs between versions of the manuscript (the preprint and later
+  submissions); the content of the tables does not, so the repository stays
+  valid for every version.
+- For the same reason the data files are renamed, content unchanged:
+  `supp_table7_primary.csv` -> `milestone_days_primary.csv`,
+  `supp_table7_blind.csv` -> `milestone_days_blind.csv`. Earlier releases keep
+  the old names.
+- `catatonia_figure2.py` docstring: a reference to a journal style removed.
+- CITATION.cff: version and date updated.
+- No change to `blind_rerating_analysis.py`. No change to any computation in
+  `catatonia_figure2.py`. Statistics and figures unchanged.
+
 ## v1.1.3 — 2026-10-16
 - `supp_table7_primary.csv` and `supp_table7_blind.csv` added: the milestone
   day counts of both raters for all 25 patients, identical to Supplementary

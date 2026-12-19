@@ -62,11 +62,11 @@ OUTPUT
     in a notebook                the figures, drawn in the cell
 
 WHAT THE MANUSCRIPT QUOTES, AND WHERE IT COMES FROM
-    Median (IQR), range, per domain      ->  describe()        [Suppl. Table 4]
+    Median (IQR), range, per domain      ->  describe()        [milestone-timing table]
     Kendall's W = 0.91, chi2(4) = 80.4   ->  kendalls_w(), tie-CORRECTED,
     (primary; 0.89 in the blind rating)      complete cases only (n = 22 / 25)
-    Adjacent-pair ordering: n, strict    ->  adjacent_pairs()  [Suppl. Table 5;
-    precedence (the order-informative        Suppl. Table 6a for the blind rating]
+    Adjacent-pair ordering: n, strict    ->  adjacent_pairs()  [adjacent-pair ordering
+    precedence (the order-informative        tables, primary and blind rating]
     counts 15, 12, 18, 22 in the primary
     coding; 16, 11, 17, 24 in the blind
     rating), same-day ties, inversions,
@@ -74,10 +74,14 @@ WHAT THE MANUSCRIPT QUOTES, AND WHERE IT COMES FROM
     Fig. 2 / Fig. 3, panels a and b      ->  figure()
 
     The agreement statistics between the two ratings (ICC, Bland-Altman,
-    kappa, tau-b; Suppl. Table 6b) are computed by the pre-registered
+    kappa, tau-b; the agreement table) are computed by the pre-registered
     script blind_rerating_analysis.py, not here.  The BFCRS severity
     statistics are scored from a separate record sheet and are not computed
     here.
+
+    Supplementary tables are named here by their content, not by number:
+    the numbering differs between versions of the manuscript, the content
+    does not.
 
     The tie correction is not cosmetic.  Milestones are integer days and ties
     are common: without the correction W = 0.82 and chi2 = 72.2 in the
@@ -93,7 +97,7 @@ PANEL a SORT ORDER
 
 PANEL LABELS
     Panels are labelled "a" and "b" in lower case, matching the figure
-    legends in the manuscript (Nature style).
+    legends in the manuscript.
 
 LEGEND PLACEMENT
     The legend is placed clear of the data (default).  Set LEGEND_INSIDE =
@@ -351,7 +355,8 @@ def kendalls_w(df: pd.DataFrame) -> dict:
 
 
 def adjacent_pairs(df: pd.DataFrame) -> pd.DataFrame:
-    """Adjacent-domain ordering, one row per pair (Suppl. Table 5 / 6a).
+    """Adjacent-domain ordering, one row per pair (the adjacent-pair ordering
+    tables of the supplement, primary coding and blind rating).
 
     n                    patients in whom both milestones are applicable
     strict precedence    earlier domain reached on a strictly earlier day;
@@ -526,7 +531,7 @@ def report(df: pd.DataFrame, kind: str = "primary",
 
     print()
     print(line)
-    print("Adjacent-domain ordering (Suppl. Table %s)" % ("5" if kind == "primary" else "6a"))
+    print("Adjacent-domain ordering (%s)" % ("primary coding" if kind == "primary" else "blind rating"))
     print(line)
     ap = adjacent_pairs(df)
     print(f"  {'pair':<20}{'n':>4}{'strict':>8}{'same':>6}{'inv':>5}"

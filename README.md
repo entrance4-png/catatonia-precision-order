@@ -11,34 +11,39 @@ every number the manuscript quotes from them.
 
 | Script | Input | Output |
 |---|---|---|
-| `catatonia_figure2.py` | primary milestone sheet; optionally the blind rating sheet (`--blind`) | Fig. 2 (`saito_companion_fig2.png`), Fig. 3 (`saito_companion_fig3.png`), and the per-rating statistics: median (IQR) and range per domain (Suppl. Table 4), tie-corrected and uncorrected Kendall's W, adjacent-pair ordering with strict precedence, same-day ties, inversions and exact sign tests (Suppl. Tables 5 and 6a) |
-| `blind_rerating_analysis.py` | two CSVs, one per rater (`case, ps, beta, pm, pv_fast, pv_slow`) | the pre-registered analysis of the blinded re-rating, sections 4 to 8 of the plan: primary criterion (inversions of the separable transitions), Kendall's W per rater, ICC(A,1), Bland–Altman, Cohen's κ, per-patient Kendall's τ-b (Suppl. Tables 6a, 6b) |
+| `catatonia_figure2.py` | primary milestone sheet; optionally the blind rating sheet (`--blind`) | Fig. 2 (`saito_companion_fig2.png`), Fig. 3 (`saito_companion_fig3.png`), and the per-rating statistics: median (IQR) and range per domain (the milestone-timing table of the supplement), tie-corrected and uncorrected Kendall's W, adjacent-pair ordering with strict precedence, same-day ties, inversions and exact sign tests (the adjacent-pair ordering tables, primary coding and blind rating) |
+| `blind_rerating_analysis.py` | two CSVs, one per rater (`case, ps, beta, pm, pv_fast, pv_slow`) | the pre-registered analysis of the blinded re-rating, sections 4 to 8 of the plan: primary criterion (inversions of the separable transitions), Kendall's W per rater, ICC(A,1), Bland–Altman, Cohen's κ, per-patient Kendall's τ-b (the two parts of the blinded re-rating table: ordering and agreement) |
 
 `blind_rerating_analysis.py` is the script deposited with the pre-registered
 plan at Zenodo (doi:10.5281/zenodo.23076104; plan v1.0 fixed on 1 October 2026,
 before any blind rating was returned). It is reproduced here unchanged.
 
+Supplementary tables are named here by their content and not by number. The
+numbering differs between versions of the manuscript (the preprint and later
+submissions); the content of the tables does not.
+
 ## Reproducing the manuscript
 
 The milestone day counts of both raters for every patient, exactly as
-printed in Supplementary Table 7, are included here as
-`supp_table7_primary.csv` (H.S.) and `supp_table7_blind.csv` (I.M.). They
+printed in the supplementary table "Primary and blind milestone days for
+every patient", are included here as `milestone_days_primary.csv` (H.S.) and
+`milestone_days_blind.csv` (I.M.). They
 are the only input the scripts need, so every number in the manuscript that
 comes from the milestone days can be reproduced with two commands:
 
 ```bash
 pip install -r requirements.txt
 
-# Fig. 2, Fig. 3 and their statistics (Suppl. Tables 4, 5, 6a)
-python catatonia_figure2.py supp_table7_primary.csv --blind supp_table7_blind.csv
+# Fig. 2, Fig. 3 and their statistics (milestone timing; adjacent-pair ordering)
+python catatonia_figure2.py milestone_days_primary.csv --blind milestone_days_blind.csv
 
-# pre-registered agreement analysis (Suppl. Tables 6a, 6b; SPSS v32 gives the same values)
-python blind_rerating_analysis.py supp_table7_primary.csv supp_table7_blind.csv --out report.txt --plots ba_plots
+# pre-registered agreement analysis (blinded re-rating table; SPSS v32 gives the same values)
+python blind_rerating_analysis.py milestone_days_primary.csv milestone_days_blind.csv --out report.txt --plots ba_plots
 ```
 
 The same commands accept the original workbooks (`milestone.xlsx`,
 `murata_day.xlsx`) in place of the CSVs; the CSVs were produced from those
-workbooks and checked cell by cell against Supplementary Table 7.
+workbooks and checked cell by cell against that supplementary table.
 
 `catatonia_figure2.py` can also be pasted whole into a Google Colab or Jupyter
 cell; if no sheet is in the session an upload dialog opens.
@@ -75,10 +80,11 @@ values are printed and both are reported.
 
 ## Data
 
-`supp_table7_primary.csv` and `supp_table7_blind.csv` hold the de-identified
+`milestone_days_primary.csv` and `milestone_days_blind.csv` hold the de-identified
 milestone day counts (day from symptom onset, day of onset = day 1; `NA`
 where the baseline disturbance was not documented) for both raters and every
-patient, identical to Supplementary Table 7 of the manuscript. They carry no
+patient, identical to the supplementary table of both raters' milestone days
+in the manuscript. They carry no
 calendar information. The workbooks as used in the study contain
 patient-level calendar dates and are not public; they are available from the
 corresponding author on reasonable request, subject to institutional and
